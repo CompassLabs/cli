@@ -16,7 +16,7 @@ import (
 
 var transferCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "owner", FieldPath: "Owner", Kind: flagutil.FlagKindString, Required: true, Description: "The owner's wallet address (EOA). [required]"},
-	{FlagName: "chain", Shorthand: "c", FieldPath: "Chain", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"base", "ethereum", "arbitrum", "hyperevm", "tempo", "bsc", "robinhood", "ethereum_sepolia"}, Description: "The chain to use. (options: base, ethereum, arbitrum, hyperevm, tempo, bsc, robinhood, ethereum_sepolia)"},
+	{FlagName: "chain", Shorthand: "c", FieldPath: "Chain", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"base", "ethereum", "arbitrum", "hyperevm", "tempo", "bsc", "robinhood", "monad", "ethereum_sepolia"}, Description: "The chain to use. (options: base, ethereum, arbitrum, hyperevm, tempo, bsc, robinhood, monad, ethereum_sepolia)"},
 	{FlagName: "token", Shorthand: "t", FieldPath: "Token", Kind: flagutil.FlagKindString, Required: true, Description: "The token to transfer. Tokenized-asset orders settle in USDC. [required]"},
 	{FlagName: "amount", FieldPath: "Amount", Kind: flagutil.FlagKindString, Required: true, Description: "The amount of tokens to transfer (in token units, not wei). [required]"},
 	{FlagName: "action", FieldPath: "Action", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"DEPOSIT", "WITHDRAW"}, Description: "Whether you are depositing to or withdrawing from your Tokenized Assets Account. (options: DEPOSIT, WITHDRAW) [required]"},

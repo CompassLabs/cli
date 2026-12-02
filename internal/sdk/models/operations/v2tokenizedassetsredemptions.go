@@ -20,6 +20,7 @@ const (
 	V2TokenizedAssetsRedemptionsChainTempo           V2TokenizedAssetsRedemptionsChain = "tempo"
 	V2TokenizedAssetsRedemptionsChainBsc             V2TokenizedAssetsRedemptionsChain = "bsc"
 	V2TokenizedAssetsRedemptionsChainRobinhood       V2TokenizedAssetsRedemptionsChain = "robinhood"
+	V2TokenizedAssetsRedemptionsChainMonad           V2TokenizedAssetsRedemptionsChain = "monad"
 	V2TokenizedAssetsRedemptionsChainEthereumSepolia V2TokenizedAssetsRedemptionsChain = "ethereum_sepolia"
 )
 
@@ -45,6 +46,8 @@ func (e *V2TokenizedAssetsRedemptionsChain) UnmarshalJSON(data []byte) error {
 	case "bsc":
 		fallthrough
 	case "robinhood":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "ethereum_sepolia":
 		*e = V2TokenizedAssetsRedemptionsChain(v)
