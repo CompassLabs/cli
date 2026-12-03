@@ -68,7 +68,7 @@ type LoopedPosition struct {
 	DebtSymbol string `json:"debt_symbol"`
 	// Whether the position is currently open or fully closed.
 	Status LoopedPositionStatus `json:"status"`
-	// Timestamp of the position's first transaction.
+	// Timestamp the position was opened. A position closed in full and opened again shows its latest opening; history still lists the earlier transactions.
 	OpenedAt time.Time `json:"opened_at"`
 	// Timestamp the position was fully closed; null while open.
 	ClosedAt optionalnullable.OptionalNullable[time.Time] `json:"closed_at,omitzero"`
@@ -76,7 +76,7 @@ type LoopedPosition struct {
 	Current optionalnullable.OptionalNullable[LoopedPositionCurrentState] `json:"current,omitzero"`
 	// Lifetime totals across all of a looped position's transactions.
 	Totals LoopedPositionTotals `json:"totals"`
-	// Profit or loss since the position opened, for OPEN and CLOSED positions alike. Null when it cannot be stated honestly: the position's recorded history is incomplete (it starts after the opening, or does not add up to what the position holds now), a transaction could not be priced, the position's current value could not be read or separated from another position's, or a transaction's legs cannot be told apart from another position's.
+	// Profit or loss since the position opened, for OPEN and CLOSED positions alike. A position closed in full and opened again is counted from its latest opening. Null when it cannot be stated honestly: the position's recorded history is incomplete (it starts after the opening, or does not add up to what the position holds now), a transaction could not be priced, the position's current value could not be read or separated from another position's, or a transaction's legs cannot be told apart from another position's.
 	Pnl optionalnullable.OptionalNullable[LoopedPositionPnl] `json:"pnl,omitzero"`
 	// All transactions for this position, chronological.
 	History []LoopedPositionHistoryEntry `json:"history,omitzero"`
