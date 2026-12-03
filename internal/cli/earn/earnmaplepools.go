@@ -14,7 +14,7 @@ import (
 )
 
 var earnMaplePoolsCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "chain", Shorthand: "c", FieldPath: "Chain", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"arbitrum", "base", "bsc", "ethereum", "hyperevm", "tempo"}, Description: "Blockchain network. Maple syrup pools are on Ethereum; other chains return an empty list. (options: arbitrum, base, bsc, ethereum, hyperevm, tempo) [required]"},
+	{FlagName: "chain", Shorthand: "c", FieldPath: "Chain", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"arbitrum", "base", "bsc", "ethereum", "hyperevm", "monad", "tempo"}, Description: "Blockchain network. Maple syrup pools are on Ethereum; other chains return an empty list. (options: arbitrum, base, bsc, ethereum, hyperevm, monad, tempo) [required]"},
 }
 
 // initEarnMaplePoolsCmd initializes the earn-maple-pools command.

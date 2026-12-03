@@ -29,7 +29,7 @@ compass earn earn-maple-pools [flags]
 ### Options
 
 ```
-  -c, --chain string   Blockchain network. Maple syrup pools are on Ethereum; other chains return an empty list. (options: arbitrum, base, bsc, ethereum, hyperevm, tempo) [required]
+  -c, --chain string   Blockchain network. Maple syrup pools are on Ethereum; other chains return an empty list. (options: arbitrum, base, bsc, ethereum, hyperevm, monad, tempo) [required]
   -h, --help           help for earn-maple-pools
 ```
 

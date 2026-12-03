@@ -15,6 +15,7 @@ const (
 	CreateCreditAccountRequestChainBsc      CreateCreditAccountRequestChain = "bsc"
 	CreateCreditAccountRequestChainEthereum CreateCreditAccountRequestChain = "ethereum"
 	CreateCreditAccountRequestChainHyperevm CreateCreditAccountRequestChain = "hyperevm"
+	CreateCreditAccountRequestChainMonad    CreateCreditAccountRequestChain = "monad"
 	CreateCreditAccountRequestChainTempo    CreateCreditAccountRequestChain = "tempo"
 )
 
@@ -36,6 +37,8 @@ func (e *CreateCreditAccountRequestChain) UnmarshalJSON(data []byte) error {
 	case "ethereum":
 		fallthrough
 	case "hyperevm":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "tempo":
 		*e = CreateCreditAccountRequestChain(v)

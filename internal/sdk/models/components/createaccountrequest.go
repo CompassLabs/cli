@@ -15,6 +15,7 @@ const (
 	CreateAccountRequestChainBsc      CreateAccountRequestChain = "bsc"
 	CreateAccountRequestChainEthereum CreateAccountRequestChain = "ethereum"
 	CreateAccountRequestChainHyperevm CreateAccountRequestChain = "hyperevm"
+	CreateAccountRequestChainMonad    CreateAccountRequestChain = "monad"
 	CreateAccountRequestChainTempo    CreateAccountRequestChain = "tempo"
 )
 
@@ -36,6 +37,8 @@ func (e *CreateAccountRequestChain) UnmarshalJSON(data []byte) error {
 	case "ethereum":
 		fallthrough
 	case "hyperevm":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "tempo":
 		*e = CreateAccountRequestChain(v)

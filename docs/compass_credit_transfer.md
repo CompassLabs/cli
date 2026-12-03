@@ -32,7 +32,7 @@ compass credit transfer [flags]
       --action string          Whether you are depositing to or withdrawing from your credit account. (options: DEPOSIT, WITHDRAW) [required]
       --amount string          The amount of tokens to transfer (in token units, not wei). [required]
       --body string            Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF. Use --schema to print the exact JSON Schema.
-  -c, --chain string           Blockchain network. (options: arbitrum, base, bsc, ethereum, hyperevm, tempo) [required]
+  -c, --chain string           Blockchain network. (options: arbitrum, base, bsc, ethereum, hyperevm, monad, tempo) [required]
   -g, --gas-sponsorship true   Optionally request gas sponsorship. If set to true, EIP-712 signature data will be returned that must be signed by the `owner` and submitted to the `/gas_sponsorship/prepare` endpoint.
   -h, --help                   help for transfer
       --owner string           The owner's wallet address (EOA). [required]

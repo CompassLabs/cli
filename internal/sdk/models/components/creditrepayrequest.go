@@ -17,6 +17,7 @@ const (
 	CreditRepayRequestChainBsc      CreditRepayRequestChain = "bsc"
 	CreditRepayRequestChainEthereum CreditRepayRequestChain = "ethereum"
 	CreditRepayRequestChainHyperevm CreditRepayRequestChain = "hyperevm"
+	CreditRepayRequestChainMonad    CreditRepayRequestChain = "monad"
 	CreditRepayRequestChainTempo    CreditRepayRequestChain = "tempo"
 )
 
@@ -38,6 +39,8 @@ func (e *CreditRepayRequestChain) UnmarshalJSON(data []byte) error {
 	case "ethereum":
 		fallthrough
 	case "hyperevm":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "tempo":
 		*e = CreditRepayRequestChain(v)

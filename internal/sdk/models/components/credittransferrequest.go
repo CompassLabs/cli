@@ -16,6 +16,7 @@ const (
 	CreditTransferRequestChainBsc      CreditTransferRequestChain = "bsc"
 	CreditTransferRequestChainEthereum CreditTransferRequestChain = "ethereum"
 	CreditTransferRequestChainHyperevm CreditTransferRequestChain = "hyperevm"
+	CreditTransferRequestChainMonad    CreditTransferRequestChain = "monad"
 	CreditTransferRequestChainTempo    CreditTransferRequestChain = "tempo"
 )
 
@@ -37,6 +38,8 @@ func (e *CreditTransferRequestChain) UnmarshalJSON(data []byte) error {
 	case "ethereum":
 		fallthrough
 	case "hyperevm":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "tempo":
 		*e = CreditTransferRequestChain(v)

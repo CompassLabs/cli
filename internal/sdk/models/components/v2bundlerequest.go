@@ -16,6 +16,7 @@ const (
 	V2BundleRequestChainBsc      V2BundleRequestChain = "bsc"
 	V2BundleRequestChainEthereum V2BundleRequestChain = "ethereum"
 	V2BundleRequestChainHyperevm V2BundleRequestChain = "hyperevm"
+	V2BundleRequestChainMonad    V2BundleRequestChain = "monad"
 	V2BundleRequestChainTempo    V2BundleRequestChain = "tempo"
 )
 
@@ -37,6 +38,8 @@ func (e *V2BundleRequestChain) UnmarshalJSON(data []byte) error {
 	case "ethereum":
 		fallthrough
 	case "hyperevm":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "tempo":
 		*e = V2BundleRequestChain(v)

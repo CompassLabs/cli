@@ -17,6 +17,7 @@ const (
 	V2CreditMorphoMarketsChainBsc      V2CreditMorphoMarketsChain = "bsc"
 	V2CreditMorphoMarketsChainEthereum V2CreditMorphoMarketsChain = "ethereum"
 	V2CreditMorphoMarketsChainHyperevm V2CreditMorphoMarketsChain = "hyperevm"
+	V2CreditMorphoMarketsChainMonad    V2CreditMorphoMarketsChain = "monad"
 	V2CreditMorphoMarketsChainTempo    V2CreditMorphoMarketsChain = "tempo"
 )
 
@@ -38,6 +39,8 @@ func (e *V2CreditMorphoMarketsChain) UnmarshalJSON(data []byte) error {
 	case "ethereum":
 		fallthrough
 	case "hyperevm":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "tempo":
 		*e = V2CreditMorphoMarketsChain(v)

@@ -14,7 +14,7 @@ import (
 )
 
 var positionsCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "chain", Shorthand: "c", FieldPath: "Chain", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"arbitrum", "base", "bsc", "ethereum", "hyperevm", "tempo"}, Description: "options: arbitrum, base, bsc, ethereum, hyperevm, tempo [required]"},
+	{FlagName: "chain", Shorthand: "c", FieldPath: "Chain", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"arbitrum", "base", "bsc", "ethereum", "hyperevm", "monad", "tempo"}, Description: "options: arbitrum, base, bsc, ethereum, hyperevm, monad, tempo [required]"},
 	{FlagName: "owner", FieldPath: "Owner", Kind: flagutil.FlagKindString, Required: true, Description: "The address of the owner of the credit account to get positions for. [required]"},
 }
 

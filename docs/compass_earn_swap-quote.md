@@ -31,7 +31,7 @@ compass earn swap-quote [flags]
 
 ```
   -a, --amount-in token_in    Human-readable amount of token_in to quote (token units, not wei). [required]
-  -c, --chain string          Target blockchain network. (options: arbitrum, base, bsc, ethereum, hyperevm, tempo) [required]
+  -c, --chain string          Target blockchain network. (options: arbitrum, base, bsc, ethereum, hyperevm, monad, tempo) [required]
   -h, --help                  help for swap-quote
       --slippage string       Maximum slippage tolerance as a percentage (e.g., 1 = 1%).
       --sy-address token_in   Optional Pendle SY (Standardized Yield) address. When provided, token_in is overridden with the token the PT actually redeems into on withdrawal (the SY asset if it is a valid token-out, else the SY yield token) — use this to gauge a Pendle position's real exit liquidity rather than the reported underlying.

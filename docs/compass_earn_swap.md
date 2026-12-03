@@ -27,7 +27,7 @@ compass earn swap [flags]
 ```
   -a, --amount-in token_in     Human-readable amount of token_in to swap (token units, not wei). [required]
       --body string            Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF. Use --schema to print the exact JSON Schema.
-  -c, --chain string           Target blockchain network where the swap will execute. (options: arbitrum, base, bsc, ethereum, hyperevm, tempo) [required]
+  -c, --chain string           Target blockchain network where the swap will execute. (options: arbitrum, base, bsc, ethereum, hyperevm, monad, tempo) [required]
   -g, --gas-sponsorship true   Optionally request gas sponsorship. If true, EIP-712 typed data will be returned that must be signed by the `owner` and submitted to the 'Prepare gas-sponsored transaction' endpoint (`/gas_sponsorship/prepare`). Firm-priced builds may be sponsored: the sponsor must broadcast before `quote_expires_at`.
   -h, --help                   help for swap
       --owner string           The owner's wallet address. [required]

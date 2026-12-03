@@ -31,7 +31,7 @@ compass credit borrow [flags]
       --borrow-amount string        Amount to borrow (in token units, not wei). [required]
       --borrow-token string         Asset to borrow. [required]
       --borrow-vault string         Euler only: the EVK vault to borrow from. Required when protocol=EULER.
-      --chain string                Blockchain network. (options: arbitrum, base, bsc, ethereum, hyperevm, tempo) [required]
+      --chain string                Blockchain network. (options: arbitrum, base, bsc, ethereum, hyperevm, monad, tempo) [required]
       --collateral-token string     Token to supply as collateral. Omit together with token_in and amount_in for borrow-only mode.
       --collateral-vault string     Euler only: the EVK collateral vault to supply into. Required when protocol=EULER and supplying collateral.
   -f, --fee string                  Optional fee configuration. If provided, a fee will be deducted from the borrowed amount and sent to the specified recipient address.

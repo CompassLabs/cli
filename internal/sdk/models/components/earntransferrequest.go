@@ -16,6 +16,7 @@ const (
 	EarnTransferRequestChainBsc      EarnTransferRequestChain = "bsc"
 	EarnTransferRequestChainEthereum EarnTransferRequestChain = "ethereum"
 	EarnTransferRequestChainHyperevm EarnTransferRequestChain = "hyperevm"
+	EarnTransferRequestChainMonad    EarnTransferRequestChain = "monad"
 	EarnTransferRequestChainTempo    EarnTransferRequestChain = "tempo"
 )
 
@@ -37,6 +38,8 @@ func (e *EarnTransferRequestChain) UnmarshalJSON(data []byte) error {
 	case "ethereum":
 		fallthrough
 	case "hyperevm":
+		fallthrough
+	case "monad":
 		fallthrough
 	case "tempo":
 		*e = EarnTransferRequestChain(v)
