@@ -33,7 +33,7 @@ func (e *CreditLoopResponseSwapProvider) IsExact() bool {
 
 // CreditLoopResponse - The atomic loop transaction plus its guaranteed-floor preview.
 type CreditLoopResponse struct {
-	// Unsigned transaction for direct execution by the owner. Present when gas_sponsorship=false — except firm-priced previews (preview=true on a firm-priced build), which carry numbers only: the firm quotes are fetched at execution time, so there is no payload to sign yet.
+	// Unsigned transaction for direct execution by the owner. Present when gas_sponsorship=false — except firm-priced previews (preview=true on a firm-priced build), which carry numbers only: the firm quotes are fetched at execution time, so there is no payload to sign yet. Also absent on a preview for an owner with no Credit Account, or whose account holds less than initial_collateral_amount: there is nothing that account could execute.
 	Transaction optionalnullable.OptionalNullable[UnsignedTransaction] `json:"transaction,omitzero"`
 	// EIP-712 typed data for gas-sponsored execution. Present when gas_sponsorship=true.
 	Eip712 optionalnullable.OptionalNullable[BatchedSafeOperationsResponseOutput] `json:"eip_712,omitzero"`
