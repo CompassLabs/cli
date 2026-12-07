@@ -975,13 +975,15 @@ func (s *Credit) MorphoMarkets(ctx context.Context, request operations.V2CreditM
 }
 
 // AaveMarkets - List Aave markets
-// List Aave lending markets with supply and borrow rates.
+// List Aave lending markets with supply and borrow rates, plus e-mode categories.
 //
 // Returns rates organized by token symbol, with chain-specific data for each token. Each token includes rates for all chains where it's available, plus information about which chain offers the highest supply APY.
 //
-// APY values are returned in percentage format (e.g., 4.5 means 4.5%). Tokens with zero APY on both supply and borrow are excluded.
+// Also returns each chain's e-mode categories: sets of tokens that can be borrowed against each other at a higher LTV. On some chains a token has no borrowing power on its own and counts as collateral only inside a category. Collateral-only tokens are listed here even though they pay no lending interest.
 //
-// Same data as `/v2/earn/aave_markets`. To borrow from an Aave market, use the [borrow endpoint](https://docs.compasslabs.ai/v2/api-reference/credit/borrow-against-collateral) (`protocol` defaults to `AAVE`).
+// APY values are returned in percentage format (e.g., 4.5 means 4.5%).
+//
+// To borrow from an Aave market, use the [borrow endpoint](https://docs.compasslabs.ai/v2/api-reference/credit/borrow-against-collateral) (`protocol` defaults to `AAVE`). To open a leveraged position inside a category, pass its id as `emode_category` to the [loop endpoint](https://docs.compasslabs.ai/v2/api-reference/credit/open-a-leveraged-loop).
 func (s *Credit) AaveMarkets(ctx context.Context, request *operations.V2CreditAaveMarketsRequest, opts ...operations.Option) (*operations.V2CreditAaveMarketsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1101,12 +1103,12 @@ func (s *Credit) AaveMarkets(ctx context.Context, request *operations.V2CreditAa
 					return nil, err
 				}
 
-				var out components.ListAaveMarketsResponse
+				var out components.CreditAaveMarketsResponse
 				if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 					return nil, err
 				}
 
-				res.ListAaveMarketsResponse = &out
+				res.CreditAaveMarketsResponse = &out
 			}
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)

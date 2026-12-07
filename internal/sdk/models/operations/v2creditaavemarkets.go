@@ -34,7 +34,7 @@ func (v *V2CreditAaveMarketsRequest) GetDays() *int64 {
 type V2CreditAaveMarketsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Successful Response
-	ListAaveMarketsResponse *components.ListAaveMarketsResponse
+	CreditAaveMarketsResponse *components.CreditAaveMarketsResponse
 }
 
 func (v V2CreditAaveMarketsResponse) MarshalJSON() ([]byte, error) {
@@ -55,11 +55,11 @@ func (v *V2CreditAaveMarketsResponse) GetHTTPMeta() components.HTTPMetadata {
 	return v.HTTPMeta
 }
 
-func (v *V2CreditAaveMarketsResponse) GetListAaveMarketsResponse() *components.ListAaveMarketsResponse {
+func (v *V2CreditAaveMarketsResponse) GetCreditAaveMarketsResponse() *components.CreditAaveMarketsResponse {
 	if v == nil {
 		return nil
 	}
-	return v.ListAaveMarketsResponse
+	return v.CreditAaveMarketsResponse
 }
 
 // #region class-body-v2creditaavemarketsresponse

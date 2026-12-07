@@ -33,9 +33,9 @@ type ReserveInfo struct {
 	AvailableLiquidity string `json:"available_liquidity"`
 	// Percentage of supplied tokens that are currently borrowed (e.g., 85.0 means 85%).
 	UtilizationRate string `json:"utilization_rate"`
-	// Maximum loan-to-value when this reserve is used as collateral, in percentage (e.g., 80.0 means 80%). This is the highest LTV you can borrow at against this asset; 0 means it cannot be used as collateral.
+	// Maximum loan-to-value when this reserve is used as collateral, in percentage (e.g., 80.0 means 80%). This is the highest LTV you can borrow at against this asset outside an e-mode category; 0 means it is not collateral on its own. An asset at 0 can still be collateral inside an e-mode category (see `emode_categories` on `/v2/credit/aave_markets`).
 	Ltv string `json:"ltv"`
-	// Liquidation threshold when this reserve is used as collateral, in percentage (e.g., 82.5 means 82.5%). A position whose LTV crosses this can be liquidated; 0 means the asset cannot be used as collateral.
+	// Liquidation threshold when this reserve is used as collateral, in percentage (e.g., 82.5 means 82.5%). A position whose LTV crosses this can be liquidated; 0 means the asset is not collateral outside an e-mode category.
 	LiquidationThreshold string `json:"liquidation_threshold"`
 }
 
