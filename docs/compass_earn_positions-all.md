@@ -4,7 +4,7 @@ List earn positions across all chains
 
 ### Synopsis
 
-List Earn positions across Ethereum, Base, Arbitrum and HyperEVM in one call.
+List Earn positions across Ethereum, Base, Arbitrum, HyperEVM and Monad in one call.
 
 Returns positions grouped by chain, with per-chain and total USD values.
 Each chain includes Aave, vault, and Pendle PT positions. Chains where

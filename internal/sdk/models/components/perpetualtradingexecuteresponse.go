@@ -3,15 +3,44 @@
 package components
 
 import (
+	"github.com/CompassLabs/cli/internal/sdk/optionalnullable"
 	"github.com/CompassLabs/cli/internal/sdk/sdkinternal/utils"
 )
 
+type Outcome string
+
+const (
+	OutcomeOk      Outcome = "ok"
+	OutcomePartial Outcome = "partial"
+)
+
+func (e Outcome) ToPointer() *Outcome {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Outcome) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "ok", "partial":
+			return true
+		}
+	}
+	return false
+}
+
 // PerpetualTradingExecuteResponse - Returned after submitting a signed action to the Hyperliquid exchange.
 type PerpetualTradingExecuteResponse struct {
-	// 'ok' or 'error'
+	// 'ok'. An action Hyperliquid refuses outright is answered with HTTP 400, not with a status here
 	Status string `json:"status"`
 	// Hyperliquid response data (order statuses, etc.)
 	Response map[string]any `json:"response,omitzero"`
+	// For an order or an amend: one entry per order Hyperliquid answered for, in the order they were sent
+	OrderStatuses optionalnullable.OptionalNullable[[]PerpetualTradingOrderStatus] `json:"order_statuses,omitzero"`
+	// For orders and cancels. 'ok': everything in the action was accepted. 'partial': some of it was not, so read order_statuses and tpsl_attached. An action accepted in no part is HTTP 400
+	Outcome optionalnullable.OptionalNullable[Outcome] `json:"outcome,omitzero"`
+	// Only for an action that carried take-profit or stop-loss legs. False means the position has no such legs in place, for example because a market order filled only in part and its legs were dropped: set them with /position_tpsl
+	TpslAttached optionalnullable.OptionalNullable[bool] `json:"tpsl_attached,omitzero"`
 }
 
 func (p PerpetualTradingExecuteResponse) MarshalJSON() ([]byte, error) {
@@ -37,4 +66,25 @@ func (p *PerpetualTradingExecuteResponse) GetResponse() map[string]any {
 		return nil
 	}
 	return p.Response
+}
+
+func (p *PerpetualTradingExecuteResponse) GetOrderStatuses() optionalnullable.OptionalNullable[[]PerpetualTradingOrderStatus] {
+	if p == nil {
+		return nil
+	}
+	return p.OrderStatuses
+}
+
+func (p *PerpetualTradingExecuteResponse) GetOutcome() optionalnullable.OptionalNullable[Outcome] {
+	if p == nil {
+		return nil
+	}
+	return p.Outcome
+}
+
+func (p *PerpetualTradingExecuteResponse) GetTpslAttached() optionalnullable.OptionalNullable[bool] {
+	if p == nil {
+		return nil
+	}
+	return p.TpslAttached
 }

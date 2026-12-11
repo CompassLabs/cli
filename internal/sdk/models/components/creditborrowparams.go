@@ -32,9 +32,10 @@ type CreditBorrowParams struct {
 	// per-sub-account positions (``sub_account_id``).
 	//
 	// Deployment is per chain, so a valid protocol can still 422 on a given chain:
-	// AAVE on Ethereum, Base, Arbitrum, BSC and HyperEVM (where it is Hyperlend, the
-	// chain's Aave V3 deployment); MORPHO on Ethereum, Base, Arbitrum and HyperEVM
-	// (where it is Felix); EULER on Ethereum, Base, Arbitrum and BSC.
+	// AAVE on Ethereum, Base, Arbitrum, BSC, HyperEVM (where it is Hyperlend, the
+	// chain's Aave V3 deployment) and Monad; MORPHO on Ethereum, Base, Arbitrum,
+	// HyperEVM (where it is Felix) and Monad; EULER on Ethereum, Base, Arbitrum and
+	// BSC.
 	//
 	// All three support ``/v2/credit/loop``, ``/v2/credit/unloop``,
 	// ``/v2/credit/looped_positions`` and ``/v2/credit/rebalance``.

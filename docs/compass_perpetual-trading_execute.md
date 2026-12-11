@@ -7,8 +7,17 @@ Execute signed action
 Submit a signed Hyperliquid action for execution.
 
 Accepts the signature from any prepare endpoint (market_order, limit_order,
-cancel_order, withdraw, approve_builder_fee) and POSTs it to the Hyperliquid
-exchange API.
+cancel_order, position_tpsl, modify_order, withdraw, approve_builder_fee,
+approve_agent, ...) and POSTs it to the Hyperliquid exchange API.
+
+Trading actions (orders, cancels, amends, take-profit and stop-loss,
+leverage) may be signed by the owner or by an agent wallet the owner
+approved with /approve_agent. Everything else must be signed by the owner.
+
+An action Hyperliquid refuses is answered with HTTP 400. For orders and
+cancels the response says how much was accepted: `outcome` is `ok` or
+`partial`, `order_statuses` has one entry per order, and `tpsl_attached`
+says whether the take-profit and stop-loss sent with an order are in place.
 
 The caller must have already hit a prepare endpoint, so no compass_account
 registration is performed here.

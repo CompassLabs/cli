@@ -9,6 +9,10 @@ Prepare an order cancellation.
 Returns EIP-712 typed data for the user to sign. After signing, submit
 the signature via the /execute endpoint.
 
+Works for a limit order and for a take-profit or stop-loss. Name the order
+by `order_id` (from /open_orders) or by `cloid`, the client order id
+returned when a take-profit or stop-loss was placed.
+
 ```
 compass perpetual-trading cancel-order [flags]
 ```
@@ -24,7 +28,8 @@ compass perpetual-trading cancel-order [flags]
 ```
   -a, --asset string             Asset ticker symbol (e.g. AAPL, GOLD, EUR) [required]
       --body string              Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF. Use --schema to print the exact JSON Schema.
-  -c, --client-order-id string   Client order ID to cancel (alternative to order_id)
+      --client-order-id string   Client order id as an integer, for orders placed with one on /limit_order. Alternative to order_id and cloid
+      --cloid string             Client order id to cancel, as returned for a take-profit or stop-loss leg (0x and 32 hex characters). Alternative to order_id
   -h, --help                     help for cancel-order
       --order-id string          Hyperliquid order ID to cancel
       --owner string             Owner of the perpetual trading product account [required]

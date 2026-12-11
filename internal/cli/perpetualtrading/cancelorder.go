@@ -18,7 +18,8 @@ var cancelOrderCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "owner", FieldPath: "Owner", Kind: flagutil.FlagKindString, Required: true, Description: "Owner of the perpetual trading product account [required]"},
 	{FlagName: "asset", Shorthand: "a", FieldPath: "Asset", Kind: flagutil.FlagKindString, Required: true, Description: "Asset ticker symbol (e.g. AAPL, GOLD, EUR) [required]"},
 	{FlagName: "order-id", FieldPath: "OrderID", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"order_id,omitempty"`, Description: "Hyperliquid order ID to cancel"},
-	{FlagName: "client-order-id", Shorthand: "c", FieldPath: "ClientOrderID", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"client_order_id,omitempty"`, Description: "Client order ID to cancel (alternative to order_id)"},
+	{FlagName: "cloid", FieldPath: "Cloid", Kind: flagutil.FlagKindString, Optional: true, Description: "Client order id to cancel, as returned for a take-profit or stop-loss leg (0x and 32 hex characters). Alternative to order_id"},
+	{FlagName: "client-order-id", FieldPath: "ClientOrderID", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"client_order_id,omitempty"`, Description: "Client order id as an integer, for orders placed with one on /limit_order. Alternative to order_id and cloid"},
 }
 
 // initCancelOrderCmd initializes the cancel-order command.
@@ -26,7 +27,7 @@ func initCancelOrderCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "cancel-order",
 		Short:   "Cancel order",
-		Long:    "Prepare an order cancellation.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint.",
+		Long:    "Prepare an order cancellation.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint.\n\nWorks for a limit order and for a take-profit or stop-loss. Name the order\nby `order_id` (from /open_orders) or by `cloid`, the client order id\nreturned when a take-profit or stop-loss was placed.",
 		Example: "  compass perpetual-trading cancel-order --owner 0x06A9aF046187895AcFc7258450B15397CAc67400 --asset AAPL",
 		Args:    cobra.NoArgs,
 		RunE:    runCancelOrderCmd,

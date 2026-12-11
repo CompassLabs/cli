@@ -39,6 +39,14 @@ func InitPerpetualTradingRoot(parent *cobra.Command) error {
 		return err
 	}
 
+	if err := initOpenOrdersCmd(PerpetualTradingCmd); err != nil {
+		return err
+	}
+
+	if err := initAgentsCmd(PerpetualTradingCmd); err != nil {
+		return err
+	}
+
 	if err := initDepositCmd(PerpetualTradingCmd); err != nil {
 		return err
 	}
@@ -80,6 +88,22 @@ func InitPerpetualTradingRoot(parent *cobra.Command) error {
 	}
 
 	if err := initSetLeverageCmd(PerpetualTradingCmd); err != nil {
+		return err
+	}
+
+	if err := initPositionTpslCmd(PerpetualTradingCmd); err != nil {
+		return err
+	}
+
+	if err := initModifyOrderCmd(PerpetualTradingCmd); err != nil {
+		return err
+	}
+
+	if err := initApproveAgentCmd(PerpetualTradingCmd); err != nil {
+		return err
+	}
+
+	if err := initRevokeAgentCmd(PerpetualTradingCmd); err != nil {
 		return err
 	}
 

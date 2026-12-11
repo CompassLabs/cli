@@ -23,6 +23,10 @@ type PerpetualTradingMarketOrderRequest struct {
 	ReduceOnly *bool `json:"reduce_only,omitzero"`
 	// Optional builder fee. When provided, the order action carries the builder address and fee — the end-user must have already approved this builder via /approve_builder_fee up to at least this rate. Omit (or pass null) to place the order with no builder fee.
 	Builder optionalnullable.OptionalNullable[Builder] `json:"builder,omitzero"`
+	// Optional take-profit attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
+	TakeProfit optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] `json:"take_profit,omitzero"`
+	// Optional stop-loss attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
+	StopLoss optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] `json:"stop_loss,omitzero"`
 }
 
 func (p PerpetualTradingMarketOrderRequest) MarshalJSON() ([]byte, error) {
@@ -83,4 +87,18 @@ func (p *PerpetualTradingMarketOrderRequest) GetBuilder() optionalnullable.Optio
 		return nil
 	}
 	return p.Builder
+}
+
+func (p *PerpetualTradingMarketOrderRequest) GetTakeProfit() optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] {
+	if p == nil {
+		return nil
+	}
+	return p.TakeProfit
+}
+
+func (p *PerpetualTradingMarketOrderRequest) GetStopLoss() optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] {
+	if p == nil {
+		return nil
+	}
+	return p.StopLoss
 }

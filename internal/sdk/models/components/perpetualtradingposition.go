@@ -29,6 +29,28 @@ func (e *PerpetualTradingPositionSide) IsExact() bool {
 	return false
 }
 
+type MarginMode string
+
+const (
+	MarginModeCross    MarginMode = "cross"
+	MarginModeIsolated MarginMode = "isolated"
+)
+
+func (e MarginMode) ToPointer() *MarginMode {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *MarginMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "cross", "isolated":
+			return true
+		}
+	}
+	return false
+}
+
 // PerpetualTradingPosition - A single open perpetual futures position.
 type PerpetualTradingPosition struct {
 	// Asset ticker symbol
@@ -49,6 +71,8 @@ type PerpetualTradingPosition struct {
 	UnrealizedPnl string `json:"unrealized_pnl"`
 	// Current leverage
 	Leverage string `json:"leverage"`
+	// Margin mode of the position. 'isolated': its margin is its own and a liquidation touches nothing else. 'cross': it shares the account's margin. Set by the market, not by the caller
+	MarginMode optionalnullable.OptionalNullable[MarginMode] `json:"margin_mode,omitzero"`
 	// Margin used for this position in USD
 	MarginUsed string `json:"margin_used"`
 	// Cumulative funding payments (negative = paid)
@@ -116,6 +140,13 @@ func (p *PerpetualTradingPosition) GetLeverage() string {
 		return ""
 	}
 	return p.Leverage
+}
+
+func (p *PerpetualTradingPosition) GetMarginMode() optionalnullable.OptionalNullable[MarginMode] {
+	if p == nil {
+		return nil
+	}
+	return p.MarginMode
 }
 
 func (p *PerpetualTradingPosition) GetMarginUsed() string {

@@ -20,10 +20,12 @@ var limitOrderCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "side", FieldPath: "Side", Kind: flagutil.FlagKindString, Required: true, Description: "Order side: 'buy' or 'sell' [required]"},
 	{FlagName: "size", FieldPath: "Size", Kind: flagutil.FlagKindString, Required: true, Description: "Number of contracts (human-readable) [required]"},
 	{FlagName: "price", Shorthand: "p", FieldPath: "Price", Kind: flagutil.FlagKindString, Required: true, Description: "Limit price (human-readable) [required]"},
-	{FlagName: "time-in-force", Shorthand: "t", FieldPath: "TimeInForce", Kind: flagutil.FlagKindString, Optional: true, Description: "Time-in-force: 'gtc' (good til cancel) or 'alo' (add liquidity only)"},
+	{FlagName: "time-in-force", FieldPath: "TimeInForce", Kind: flagutil.FlagKindString, Optional: true, Description: "Time-in-force: 'gtc' (good til cancel) or 'alo' (add liquidity only)"},
 	{FlagName: "reduce-only", Shorthand: "r", FieldPath: "ReduceOnly", Kind: flagutil.FlagKindBool, Optional: true, Description: "If true, order can only reduce an existing position"},
 	{FlagName: "client-order-id", Shorthand: "c", FieldPath: "ClientOrderID", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"client_order_id,omitempty"`, Description: "Optional client order ID for idempotency (uint128)"},
 	{FlagName: "builder", Shorthand: "b", FieldPath: "Builder", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"builder,omitempty"`, Description: "Optional builder fee. When provided, the order action carries the builder address and fee — the end-user must have already approved this builder via /approve_builder_fee up to at least this rate. Omit (or pass null) to place the order with no builder fee."},
+	{FlagName: "take-profit", FieldPath: "TakeProfit", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"take_profit,omitempty"`, Description: "Optional take-profit attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only."},
+	{FlagName: "stop-loss", FieldPath: "StopLoss", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"stop_loss,omitempty"`, Description: "Optional stop-loss attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only."},
 }
 
 // initLimitOrderCmd initializes the limit-order command.
@@ -31,7 +33,7 @@ func initLimitOrderCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "limit-order",
 		Short:   "Place limit order",
-		Long:    "Prepare a limit order on a perpetual trading market.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint. Supports GTC and ALO time-in-force.",
+		Long:    "Prepare a limit order on a perpetual trading market.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint. Supports GTC and ALO time-in-force.\n\nPass `take_profit` and/or `stop_loss` to attach them with the same\nsignature. They wait until the order has filled completely, then protect\nits size; cancelling the order cancels them. The response carries `tpsl`,\nthe client order ids to amend or cancel them by.",
 		Example: "  compass perpetual-trading limit-order --owner 0x06A9aF046187895AcFc7258450B15397CAc67400 --asset AAPL --side buy --size 10.0 --price 190.00",
 		Args:    cobra.NoArgs,
 		RunE:    runLimitOrderCmd,

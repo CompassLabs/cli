@@ -41,6 +41,8 @@ compass perpetual-trading [flags]
 
 * [compass](compass.md)	 - Compass API: Compass Labs DeFi API
 * [compass perpetual-trading activity](compass_perpetual-trading_activity.md)	 - Aggregated Hyperliquid activity for a user
+* [compass perpetual-trading agents](compass_perpetual-trading_agents.md)	 - List approved agent wallets
+* [compass perpetual-trading approve-agent](compass_perpetual-trading_approve-agent.md)	 - Approve an agent wallet
 * [compass perpetual-trading approve-builder-fee](compass_perpetual-trading_approve-builder-fee.md)	 - Approve builder fee
 * [compass perpetual-trading cancel-order](compass_perpetual-trading_cancel-order.md)	 - Cancel order
 * [compass perpetual-trading candles](compass_perpetual-trading_candles.md)	 - Get OHLCV candles
@@ -51,8 +53,12 @@ compass perpetual-trading [flags]
 * [compass perpetual-trading execute](compass_perpetual-trading_execute.md)	 - Execute signed action
 * [compass perpetual-trading limit-order](compass_perpetual-trading_limit-order.md)	 - Place limit order
 * [compass perpetual-trading market-order](compass_perpetual-trading_market-order.md)	 - Place market order
+* [compass perpetual-trading modify-order](compass_perpetual-trading_modify-order.md)	 - Amend a take-profit or stop-loss
+* [compass perpetual-trading open-orders](compass_perpetual-trading_open-orders.md)	 - List open orders
 * [compass perpetual-trading opportunities](compass_perpetual-trading_opportunities.md)	 - List perpetual trading markets
+* [compass perpetual-trading position-tpsl](compass_perpetual-trading_position-tpsl.md)	 - Set take-profit and stop-loss on a position
 * [compass perpetual-trading positions](compass_perpetual-trading_positions.md)	 - List perpetual trading positions
+* [compass perpetual-trading revoke-agent](compass_perpetual-trading_revoke-agent.md)	 - Revoke an agent wallet
 * [compass perpetual-trading set-leverage](compass_perpetual-trading_set-leverage.md)	 - Set leverage (defaults to market maximum)
 * [compass perpetual-trading withdraw](compass_perpetual-trading_withdraw.md)	 - Withdraw USDC from perpetual trading account
 

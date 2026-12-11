@@ -312,6 +312,8 @@ Configuration is stored in `~/.config/compass/config.yaml`.
   * [`positions`](docs/compass_perpetual-trading_positions.md) - List perpetual trading positions
   * [`candles`](docs/compass_perpetual-trading_candles.md) - Get OHLCV candles
   * [`activity`](docs/compass_perpetual-trading_activity.md) - Aggregated Hyperliquid activity for a user
+  * [`open-orders`](docs/compass_perpetual-trading_open-orders.md) - List open orders
+  * [`agents`](docs/compass_perpetual-trading_agents.md) - List approved agent wallets
   * [`deposit`](docs/compass_perpetual-trading_deposit.md) - Deposit USDC to perpetual trading account
   * [`deposit-sponsor-prepare`](docs/compass_perpetual-trading_deposit-sponsor-prepare.md) - Build the Bridge2 deposit tx from a signed permit
   * [`withdraw`](docs/compass_perpetual-trading_withdraw.md) - Withdraw USDC from perpetual trading account
@@ -323,6 +325,10 @@ Configuration is stored in `~/.config/compass/config.yaml`.
   * [`enable-unified-account`](docs/compass_perpetual-trading_enable-unified-account.md) - Enable unified account mode
   * [`ensure-leverage`](docs/compass_perpetual-trading_ensure-leverage.md) - Ensure 1x cross leverage
   * [`set-leverage`](docs/compass_perpetual-trading_set-leverage.md) - Set leverage (defaults to market maximum)
+  * [`position-tpsl`](docs/compass_perpetual-trading_position-tpsl.md) - Set take-profit and stop-loss on a position
+  * [`modify-order`](docs/compass_perpetual-trading_modify-order.md) - Amend a take-profit or stop-loss
+  * [`approve-agent`](docs/compass_perpetual-trading_approve-agent.md) - Approve an agent wallet
+  * [`revoke-agent`](docs/compass_perpetual-trading_revoke-agent.md) - Revoke an agent wallet
 * [`tokenized-assets`](docs/compass_tokenized-assets.md) - Operations for tokenized-assets
   * [`markets`](docs/compass_tokenized-assets_markets.md) - List markets
   * [`market`](docs/compass_tokenized-assets_market.md) - Get a market

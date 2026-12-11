@@ -27,6 +27,10 @@ type PerpetualTradingLimitOrderRequest struct {
 	ClientOrderID optionalnullable.OptionalNullable[int64] `json:"client_order_id,omitzero"`
 	// Optional builder fee. When provided, the order action carries the builder address and fee — the end-user must have already approved this builder via /approve_builder_fee up to at least this rate. Omit (or pass null) to place the order with no builder fee.
 	Builder optionalnullable.OptionalNullable[Builder] `json:"builder,omitzero"`
+	// Optional take-profit attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
+	TakeProfit optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] `json:"take_profit,omitzero"`
+	// Optional stop-loss attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
+	StopLoss optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] `json:"stop_loss,omitzero"`
 }
 
 func (p PerpetualTradingLimitOrderRequest) MarshalJSON() ([]byte, error) {
@@ -101,4 +105,18 @@ func (p *PerpetualTradingLimitOrderRequest) GetBuilder() optionalnullable.Option
 		return nil
 	}
 	return p.Builder
+}
+
+func (p *PerpetualTradingLimitOrderRequest) GetTakeProfit() optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] {
+	if p == nil {
+		return nil
+	}
+	return p.TakeProfit
+}
+
+func (p *PerpetualTradingLimitOrderRequest) GetStopLoss() optionalnullable.OptionalNullable[PerpetualTradingTpslLeg] {
+	if p == nil {
+		return nil
+	}
+	return p.StopLoss
 }

@@ -222,7 +222,7 @@ func (s *Earn) Positions(ctx context.Context, request operations.V2EarnPositions
 }
 
 // PositionsAll - List earn positions across all chains
-// List Earn positions across Ethereum, Base, Arbitrum and HyperEVM in one call.
+// List Earn positions across Ethereum, Base, Arbitrum, HyperEVM and Monad in one call.
 //
 // Returns positions grouped by chain, with per-chain and total USD values.
 // Each chain includes Aave, vault, and Pendle PT positions. Chains where

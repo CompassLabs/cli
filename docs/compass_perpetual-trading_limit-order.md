@@ -9,6 +9,11 @@ Prepare a limit order on a perpetual trading market.
 Returns EIP-712 typed data for the user to sign. After signing, submit
 the signature via the /execute endpoint. Supports GTC and ALO time-in-force.
 
+Pass `take_profit` and/or `stop_loss` to attach them with the same
+signature. They wait until the order has filled completely, then protect
+its size; cancelling the order cancels them. The response carries `tpsl`,
+the client order ids to amend or cancel them by.
+
 ```
 compass perpetual-trading limit-order [flags]
 ```
@@ -33,7 +38,9 @@ compass perpetual-trading limit-order [flags]
       --schema                   Print the exact JSON Schema of the request body and exit
       --side string              Order side: 'buy' or 'sell' [required]
       --size string              Number of contracts (human-readable) [required]
-  -t, --time-in-force string     Time-in-force: 'gtc' (good til cancel) or 'alo' (add liquidity only)
+      --stop-loss string         Optional stop-loss attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
+      --take-profit string       Optional take-profit attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
+      --time-in-force string     Time-in-force: 'gtc' (good til cancel) or 'alo' (add liquidity only)
 ```
 
 ### Options inherited from parent commands

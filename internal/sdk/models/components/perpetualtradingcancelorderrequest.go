@@ -14,7 +14,9 @@ type PerpetualTradingCancelOrderRequest struct {
 	Asset string `json:"asset"`
 	// Hyperliquid order ID to cancel
 	OrderID optionalnullable.OptionalNullable[int64] `json:"order_id,omitzero"`
-	// Client order ID to cancel (alternative to order_id)
+	// Client order id to cancel, as returned for a take-profit or stop-loss leg (0x and 32 hex characters). Alternative to order_id
+	Cloid *string `json:"cloid,omitzero"`
+	// Client order id as an integer, for orders placed with one on /limit_order. Alternative to order_id and cloid
 	ClientOrderID optionalnullable.OptionalNullable[int64] `json:"client_order_id,omitzero"`
 }
 
@@ -37,6 +39,13 @@ func (p *PerpetualTradingCancelOrderRequest) GetOrderID() optionalnullable.Optio
 		return nil
 	}
 	return p.OrderID
+}
+
+func (p *PerpetualTradingCancelOrderRequest) GetCloid() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Cloid
 }
 
 func (p *PerpetualTradingCancelOrderRequest) GetClientOrderID() optionalnullable.OptionalNullable[int64] {

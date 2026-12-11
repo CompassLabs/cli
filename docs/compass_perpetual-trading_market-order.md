@@ -10,6 +10,13 @@ Returns EIP-712 typed data for the user to sign. After signing, submit
 the signature via the /execute endpoint. Executes as an IOC order at the
 current mark price with slippage protection.
 
+Pass `take_profit` and/or `stop_loss` to protect the position with the same
+signature. Each is a reduce-only order for this order's size that fires at
+its `trigger_price`. The response then carries `tpsl`, the client order ids
+to amend (/modify_order) or cancel (/cancel_order) them by. After /execute,
+check `tpsl_attached`: if the order filled only in part, its take-profit
+and stop-loss are dropped and must be set with /position_tpsl.
+
 ```
 compass perpetual-trading market-order [flags]
 ```
@@ -33,6 +40,8 @@ compass perpetual-trading market-order [flags]
       --side string              Order side: 'buy' or 'sell' [required]
       --size string              Number of contracts (human-readable) [required]
       --slippage-percent float   Max slippage percentage for price protection
+      --stop-loss string         Optional stop-loss attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
+  -t, --take-profit string       Optional take-profit attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only.
 ```
 
 ### Options inherited from parent commands

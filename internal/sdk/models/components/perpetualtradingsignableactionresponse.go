@@ -2,6 +2,11 @@
 
 package components
 
+import (
+	"github.com/CompassLabs/cli/internal/sdk/optionalnullable"
+	"github.com/CompassLabs/cli/internal/sdk/sdkinternal/utils"
+)
+
 // PerpetualTradingSignableActionResponse - Returned by prepare endpoints — contains EIP-712 typed data for the user to sign.
 type PerpetualTradingSignableActionResponse struct {
 	// EIP-712 typed data for wallet signing (domain, types, primaryType, message)
@@ -10,6 +15,19 @@ type PerpetualTradingSignableActionResponse struct {
 	Action map[string]any `json:"action"`
 	// Timestamp-based nonce used during signing
 	Nonce int64 `json:"nonce"`
+	// Present when the action places or amends take-profit or stop-loss legs: their client order ids, for /modify_order and /cancel_order
+	Tpsl optionalnullable.OptionalNullable[PerpetualTradingTpslIds] `json:"tpsl,omitzero"`
+}
+
+func (p PerpetualTradingSignableActionResponse) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PerpetualTradingSignableActionResponse) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (p *PerpetualTradingSignableActionResponse) GetTypedData() map[string]any {
@@ -31,4 +49,11 @@ func (p *PerpetualTradingSignableActionResponse) GetNonce() int64 {
 		return 0
 	}
 	return p.Nonce
+}
+
+func (p *PerpetualTradingSignableActionResponse) GetTpsl() optionalnullable.OptionalNullable[PerpetualTradingTpslIds] {
+	if p == nil {
+		return nil
+	}
+	return p.Tpsl
 }

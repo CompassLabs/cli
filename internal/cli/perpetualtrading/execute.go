@@ -26,7 +26,7 @@ func initExecuteCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "execute",
 		Short:   "Execute signed action",
-		Long:    "Submit a signed Hyperliquid action for execution.\n\nAccepts the signature from any prepare endpoint (market_order, limit_order,\ncancel_order, withdraw, approve_builder_fee) and POSTs it to the Hyperliquid\nexchange API.\n\nThe caller must have already hit a prepare endpoint, so no compass_account\nregistration is performed here.",
+		Long:    "Submit a signed Hyperliquid action for execution.\n\nAccepts the signature from any prepare endpoint (market_order, limit_order,\ncancel_order, position_tpsl, modify_order, withdraw, approve_builder_fee,\napprove_agent, ...) and POSTs it to the Hyperliquid exchange API.\n\nTrading actions (orders, cancels, amends, take-profit and stop-loss,\nleverage) may be signed by the owner or by an agent wallet the owner\napproved with /approve_agent. Everything else must be signed by the owner.\n\nAn action Hyperliquid refuses is answered with HTTP 400. For orders and\ncancels the response says how much was accepted: `outcome` is `ok` or\n`partial`, `order_statuses` has one entry per order, and `tpsl_attached`\nsays whether the take-profit and stop-loss sent with an order are in place.\n\nThe caller must have already hit a prepare endpoint, so no compass_account\nregistration is performed here.",
 		Example: "  compass perpetual-trading execute --action '{\"key\":\"<value>\",\"key1\":\"<value>\"}' --nonce 449590 --signature <value>",
 		Args:    cobra.NoArgs,
 		RunE:    runExecuteCmd,

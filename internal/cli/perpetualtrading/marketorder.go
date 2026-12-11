@@ -22,6 +22,8 @@ var marketOrderCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "slippage-percent", FieldPath: "SlippagePercent", Kind: flagutil.FlagKindFloat64, Optional: true, HasMinimum: true, Minimum: 0, HasMaximum: true, Maximum: 100, Description: "Max slippage percentage for price protection"},
 	{FlagName: "reduce-only", Shorthand: "r", FieldPath: "ReduceOnly", Kind: flagutil.FlagKindBool, Optional: true, Description: "If true, order can only reduce an existing position"},
 	{FlagName: "builder", Shorthand: "b", FieldPath: "Builder", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"builder,omitempty"`, Description: "Optional builder fee. When provided, the order action carries the builder address and fee — the end-user must have already approved this builder via /approve_builder_fee up to at least this rate. Omit (or pass null) to place the order with no builder fee."},
+	{FlagName: "take-profit", Shorthand: "t", FieldPath: "TakeProfit", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"take_profit,omitempty"`, Description: "Optional take-profit attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only."},
+	{FlagName: "stop-loss", FieldPath: "StopLoss", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"stop_loss,omitempty"`, Description: "Optional stop-loss attached to this order, signed with it. It closes the order's size when the mark price reaches the trigger. Not allowed with reduce_only."},
 }
 
 // initMarketOrderCmd initializes the market-order command.
@@ -29,7 +31,7 @@ func initMarketOrderCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "market-order",
 		Short:   "Place market order",
-		Long:    "Prepare a market order on a perpetual trading market.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint. Executes as an IOC order at the\ncurrent mark price with slippage protection.",
+		Long:    "Prepare a market order on a perpetual trading market.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint. Executes as an IOC order at the\ncurrent mark price with slippage protection.\n\nPass `take_profit` and/or `stop_loss` to protect the position with the same\nsignature. Each is a reduce-only order for this order's size that fires at\nits `trigger_price`. The response then carries `tpsl`, the client order ids\nto amend (/modify_order) or cancel (/cancel_order) them by. After /execute,\ncheck `tpsl_attached`: if the order filled only in part, its take-profit\nand stop-loss are dropped and must be set with /position_tpsl.",
 		Example: "  compass perpetual-trading market-order --owner 0x06A9aF046187895AcFc7258450B15397CAc67400 --asset AAPL --side buy --size 10.0",
 		Args:    cobra.NoArgs,
 		RunE:    runMarketOrderCmd,
