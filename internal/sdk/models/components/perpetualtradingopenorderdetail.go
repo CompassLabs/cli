@@ -69,7 +69,7 @@ type PerpetualTradingOpenOrderDetail struct {
 	Size optionalnullable.OptionalNullable[string] `json:"size,omitzero"`
 	// Whether the order can only reduce a position
 	ReduceOnly bool `json:"reduce_only"`
-	// True for a leg set on the position (/position_tpsl), false for one attached to an order when it was placed
+	// True for a leg that closes the whole position and follows its size (set with /position_tpsl and no size). False for any leg with a fixed size: one attached to an order, or one set with a size
 	IsPositionTpsl bool `json:"is_position_tpsl"`
 	// Hyperliquid order id. It changes when the order is amended
 	OrderID int64 `json:"order_id"`

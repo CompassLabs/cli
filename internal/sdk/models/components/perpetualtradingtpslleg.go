@@ -14,7 +14,7 @@ import (
 type PerpetualTradingTpslLeg struct {
 	// Mark price at which the leg fires. It must be a price the market accepts (at most 5 significant figures) and on the right side of the current price: a take-profit beyond it in the position's favour, a stop-loss against it. A price that is not valid is refused, never rounded.
 	TriggerPrice string `json:"trigger_price"`
-	// How many contracts the leg closes when it fires. Omit it to close everything the leg covers: the order's size when sent with an order, the whole position on /position_tpsl. A size is a fixed amount: it does not grow or shrink with the position afterwards. It must be a whole number of lots and no more than what the leg covers; anything else is refused, never rounded.
+	// How many contracts the leg closes when it fires. Omit it to close everything the leg covers: the order's size when sent with an order, the whole position on /position_tpsl. A size is a fixed amount: it does not grow or shrink with the position afterwards. It must be a whole number of lots, no more than what the leg covers, and worth at least 10 USD at the worst price the leg may fill at (Hyperliquid drops a smaller order when it fires, unless it closes the whole position). Anything else is refused, never rounded.
 	Size optionalnullable.OptionalNullable[string] `json:"size,omitzero"`
 }
 

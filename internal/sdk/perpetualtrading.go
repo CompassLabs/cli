@@ -801,8 +801,9 @@ func (s *PerpetualTrading) Activity(ctx context.Context, request operations.V2Pe
 // amended; the `cloid` does not.
 //
 // A take-profit or stop-loss attached to a limit order that has not filled
-// yet is listed with `parent_order_id`. A leg set on a position has
-// `is_position_tpsl` true and no `size`: it closes the whole position.
+// yet is listed with `parent_order_id`. A leg set on a position without a
+// size has `is_position_tpsl` true and no `size`: it closes the whole
+// position. A leg with a size is listed with that size.
 func (s *PerpetualTrading) OpenOrders(ctx context.Context, request operations.V2PerpetualTradingOpenOrdersRequest, opts ...operations.Option) (*operations.V2PerpetualTradingOpenOrdersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3318,6 +3319,10 @@ func (s *PerpetualTrading) SetLeverage(ctx context.Context, request components.P
 // whatever its size is by then. With a `size` it closes that fixed amount and
 // leaves the rest of the position open. Works the same on isolated-margin
 // and cross-margin positions.
+//
+// A leg with a `size` must be worth at least 10 USD at the worst price it
+// may fill at: Hyperliquid drops a smaller order when it fires, unless it
+// closes the whole position. A smaller one is refused here with 422.
 //
 // A take-profit and a stop-loss sent in one call are a pair: when one fills,
 // the other is cancelled, so they must close the same amount. To take profit

@@ -23,7 +23,7 @@ func initOpenOrdersCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "open-orders",
 		Short:   "List open orders",
-		Long:    "List a user's open orders: resting limit orders and every take-profit\nand stop-loss, with its trigger price.\n\nEach order carries its `order_id` and, when it has one, its `cloid`. Use\neither to cancel it (/cancel_order) or, for a take-profit or stop-loss, to\nmove its trigger (/modify_order). The `order_id` changes when an order is\namended; the `cloid` does not.\n\nA take-profit or stop-loss attached to a limit order that has not filled\nyet is listed with `parent_order_id`. A leg set on a position has\n`is_position_tpsl` true and no `size`: it closes the whole position.",
+		Long:    "List a user's open orders: resting limit orders and every take-profit\nand stop-loss, with its trigger price.\n\nEach order carries its `order_id` and, when it has one, its `cloid`. Use\neither to cancel it (/cancel_order) or, for a take-profit or stop-loss, to\nmove its trigger (/modify_order). The `order_id` changes when an order is\namended; the `cloid` does not.\n\nA take-profit or stop-loss attached to a limit order that has not filled\nyet is listed with `parent_order_id`. A leg set on a position without a\nsize has `is_position_tpsl` true and no `size`: it closes the whole\nposition. A leg with a size is listed with that size.",
 		Example: "  compass perpetual-trading open-orders --owner 0x06A9aF046187895AcFc7258450B15397CAc67400",
 		Args:    cobra.NoArgs,
 		RunE:    runOpenOrdersCmd,

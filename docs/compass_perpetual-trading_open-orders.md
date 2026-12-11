@@ -13,8 +13,9 @@ move its trigger (/modify_order). The `order_id` changes when an order is
 amended; the `cloid` does not.
 
 A take-profit or stop-loss attached to a limit order that has not filled
-yet is listed with `parent_order_id`. A leg set on a position has
-`is_position_tpsl` true and no `size`: it closes the whole position.
+yet is listed with `parent_order_id`. A leg set on a position without a
+size has `is_position_tpsl` true and no `size`: it closes the whole
+position. A leg with a size is listed with that size.
 
 ```
 compass perpetual-trading open-orders [flags]

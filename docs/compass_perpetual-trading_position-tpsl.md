@@ -12,6 +12,10 @@ whatever its size is by then. With a `size` it closes that fixed amount and
 leaves the rest of the position open. Works the same on isolated-margin
 and cross-margin positions.
 
+A leg with a `size` must be worth at least 10 USD at the worst price it
+may fill at: Hyperliquid drops a smaller order when it fires, unless it
+closes the whole position. A smaller one is refused here with 422.
+
 A take-profit and a stop-loss sent in one call are a pair: when one fills,
 the other is cancelled, so they must close the same amount. To take profit
 on part of a position and keep a stop on all of it, call this twice: once
