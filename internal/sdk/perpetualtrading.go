@@ -1756,8 +1756,11 @@ func (s *PerpetualTrading) Withdraw(ctx context.Context, request components.Perp
 // current mark price with slippage protection.
 //
 // Pass `take_profit` and/or `stop_loss` to protect the position with the same
-// signature. Each is a reduce-only order for this order's size that fires at
-// its `trigger_price`. The response then carries `tpsl`, the client order ids
+// signature. Each is a reduce-only order that fires at its `trigger_price`
+// and closes this order's size, or the `size` given on it. Sent together the
+// two are a pair and must close the same amount; to close different amounts
+// send one here and the other with /position_tpsl. The response then
+// carries `tpsl`, the client order ids
 // to amend (/modify_order) or cancel (/cancel_order) them by. After /execute,
 // check `tpsl_attached`: if the order filled only in part, its take-profit
 // and stop-loss are dropped and must be set with /position_tpsl.
@@ -1954,7 +1957,8 @@ func (s *PerpetualTrading) MarketOrder(ctx context.Context, request components.P
 //
 // Pass `take_profit` and/or `stop_loss` to attach them with the same
 // signature. They wait until the order has filled completely, then protect
-// its size; cancelling the order cancels them. The response carries `tpsl`,
+// its size (or the `size` given on each); cancelling the order cancels them.
+// Sent together the two must close the same amount. The response carries `tpsl`,
 // the client order ids to amend or cancel them by.
 func (s *PerpetualTrading) LimitOrder(ctx context.Context, request components.PerpetualTradingLimitOrderRequest, opts ...operations.Option) (*operations.V2PerpetualTradingLimitOrderResponse, error) {
 	o := operations.Options{}
@@ -3309,10 +3313,16 @@ func (s *PerpetualTrading) SetLeverage(ctx context.Context, request components.P
 // PositionTpsl - Set take-profit and stop-loss on a position
 // Prepare a take-profit, a stop-loss, or both for an open position.
 //
-// Each is a reduce-only order that closes the whole position at market when
-// the mark price reaches its `trigger_price`, whatever the position's size is
-// by then. Works the same on isolated-margin and cross-margin positions.
-// When one fires and closes the position, the other is cancelled.
+// Each is a reduce-only order that closes at market when the mark price
+// reaches its `trigger_price`. Without a `size` it closes the whole position,
+// whatever its size is by then. With a `size` it closes that fixed amount and
+// leaves the rest of the position open. Works the same on isolated-margin
+// and cross-margin positions.
+//
+// A take-profit and a stop-loss sent in one call are a pair: when one fills,
+// the other is cancelled, so they must close the same amount. To take profit
+// on part of a position and keep a stop on all of it, call this twice: once
+// with the stop-loss and no size, once with the sized take-profit.
 //
 // Returns EIP-712 typed data for the user to sign, and `tpsl`: the client
 // order ids to amend (/modify_order) or cancel (/cancel_order) each one by.

@@ -6,10 +6,16 @@ Set take-profit and stop-loss on a position
 
 Prepare a take-profit, a stop-loss, or both for an open position.
 
-Each is a reduce-only order that closes the whole position at market when
-the mark price reaches its `trigger_price`, whatever the position's size is
-by then. Works the same on isolated-margin and cross-margin positions.
-When one fires and closes the position, the other is cancelled.
+Each is a reduce-only order that closes at market when the mark price
+reaches its `trigger_price`. Without a `size` it closes the whole position,
+whatever its size is by then. With a `size` it closes that fixed amount and
+leaves the rest of the position open. Works the same on isolated-margin
+and cross-margin positions.
+
+A take-profit and a stop-loss sent in one call are a pair: when one fills,
+the other is cancelled, so they must close the same amount. To take profit
+on part of a position and keep a stop on all of it, call this twice: once
+with the stop-loss and no size, once with the sized take-profit.
 
 Returns EIP-712 typed data for the user to sign, and `tpsl`: the client
 order ids to amend (/modify_order) or cancel (/cancel_order) each one by.

@@ -11,8 +11,11 @@ the signature via the /execute endpoint. Executes as an IOC order at the
 current mark price with slippage protection.
 
 Pass `take_profit` and/or `stop_loss` to protect the position with the same
-signature. Each is a reduce-only order for this order's size that fires at
-its `trigger_price`. The response then carries `tpsl`, the client order ids
+signature. Each is a reduce-only order that fires at its `trigger_price`
+and closes this order's size, or the `size` given on it. Sent together the
+two are a pair and must close the same amount; to close different amounts
+send one here and the other with /position_tpsl. The response then
+carries `tpsl`, the client order ids
 to amend (/modify_order) or cancel (/cancel_order) them by. After /execute,
 check `tpsl_attached`: if the order filled only in part, its take-profit
 and stop-loss are dropped and must be set with /position_tpsl.

@@ -33,7 +33,7 @@ func initLimitOrderCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "limit-order",
 		Short:   "Place limit order",
-		Long:    "Prepare a limit order on a perpetual trading market.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint. Supports GTC and ALO time-in-force.\n\nPass `take_profit` and/or `stop_loss` to attach them with the same\nsignature. They wait until the order has filled completely, then protect\nits size; cancelling the order cancels them. The response carries `tpsl`,\nthe client order ids to amend or cancel them by.",
+		Long:    "Prepare a limit order on a perpetual trading market.\n\nReturns EIP-712 typed data for the user to sign. After signing, submit\nthe signature via the /execute endpoint. Supports GTC and ALO time-in-force.\n\nPass `take_profit` and/or `stop_loss` to attach them with the same\nsignature. They wait until the order has filled completely, then protect\nits size (or the `size` given on each); cancelling the order cancels them.\nSent together the two must close the same amount. The response carries `tpsl`,\nthe client order ids to amend or cancel them by.",
 		Example: "  compass perpetual-trading limit-order --owner 0x06A9aF046187895AcFc7258450B15397CAc67400 --asset AAPL --side buy --size 10.0 --price 190.00",
 		Args:    cobra.NoArgs,
 		RunE:    runLimitOrderCmd,

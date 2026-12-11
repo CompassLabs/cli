@@ -11,7 +11,8 @@ the signature via the /execute endpoint. Supports GTC and ALO time-in-force.
 
 Pass `take_profit` and/or `stop_loss` to attach them with the same
 signature. They wait until the order has filled completely, then protect
-its size; cancelling the order cancels them. The response carries `tpsl`,
+its size (or the `size` given on each); cancelling the order cancels them.
+Sent together the two must close the same amount. The response carries `tpsl`,
 the client order ids to amend or cancel them by.
 
 ```
