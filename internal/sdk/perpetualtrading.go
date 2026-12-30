@@ -33,9 +33,10 @@ func newPerpetualTrading(rootSDK *CompassCLI, sdkConfig config.SDKConfiguration,
 // Opportunities - List perpetual trading markets
 // List available perpetual trading markets with key metrics.
 //
-// Returns perp markets (stocks, commodities, forex) with open interest,
-// 24h volume, funding rate, and max leverage. Supports filtering by category,
-// minimum OI/volume, and sorting.
+// Returns perp markets (stocks, commodities, forex) with open interest and
+// 24h volume in USD, funding rate, and max leverage. Supports filtering by
+// category, minimum OI/volume, and sorting. Markets that Hyperliquid has
+// delisted are left out.
 //
 // Only perpetual trading assets are returned — crypto perps are excluded.
 func (s *PerpetualTrading) Opportunities(ctx context.Context, request *operations.V2PerpetualTradingOpportunitiesRequest, opts ...operations.Option) (*operations.V2PerpetualTradingOpportunitiesResponse, error) {
@@ -604,7 +605,7 @@ func (s *PerpetualTrading) Candles(ctx context.Context, request operations.V2Per
 // Each section is fetched in parallel from the Hyperliquid `info` API.
 // If a single upstream call fails the corresponding section returns “null“
 // and an entry is added to “partial_errors“; if every section fails the
-// endpoint responds with 502.
+// endpoint responds with 502, or with 503 when Hyperliquid is limiting requests.
 //
 // Pass “builder“ to additionally include the user's current approved max
 // fee rate for that builder (used by dashboards to decide whether to prompt
@@ -1177,6 +1178,9 @@ func (s *PerpetualTrading) Agents(ctx context.Context, request operations.V2Perp
 // Prepare a USDC deposit from Arbitrum via EIP-2612 Permit.
 //
 // Returns EIP-712 typed data for the user to sign off-chain (no gas needed).
+// The minimum deposit is 5 USDC: Hyperliquid does not credit a smaller one and
+// the USDC is lost, so it is refused.
+//
 // Compass does NOT broadcast the bridge tx — the integrator's own sponsor
 // wallet calls batchedDepositWithPermit on the HL Bridge2 contract on
 // Arbitrum after the user signs. See api_docs/v2/Products/Perpetual-Trading.mdx
@@ -1373,6 +1377,11 @@ func (s *PerpetualTrading) Deposit(ctx context.Context, request components.Perpe
 // a fully-encoded `Bridge2.batchedDepositWithPermit` call. The integrator's
 // sponsor wallet (`sender`) broadcasts the returned tx — Compass does not
 // broadcast and does not hold gas keys.
+//
+// The bridge skips a deposit it cannot collect, and the transaction still
+// succeeds. So a permit that has expired or is about to, was already used or
+// was not signed by the owner is refused here with a 400, and so is a deposit
+// of more USDC than the owner holds.
 func (s *PerpetualTrading) DepositSponsorPrepare(ctx context.Context, request components.PerpetualTradingDepositSponsorPrepareRequest, opts ...operations.Option) (*operations.V2PerpetualTradingDepositSponsorPrepareResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2355,6 +2364,13 @@ func (s *PerpetualTrading) CancelOrder(ctx context.Context, request components.P
 // cancels the response says how much was accepted: `outcome` is `ok` or
 // `partial`, `order_statuses` has one entry per order, and `tpsl_attached`
 // says whether the take-profit and stop-loss sent with an order are in place.
+//
+// When Hyperliquid gives no clear answer the response is a 502, and the action
+// may or may not have gone through. Sending the same signed action again is
+// safe, because each nonce is accepted once. A 400 with "duplicate nonce" then
+// means that the first one arrived, not that it was accepted, so check the open
+// orders and positions before you treat it as done. Signing a new action before
+// that is not safe: a withdrawal could be paid out twice.
 //
 // The caller must have already hit a prepare endpoint, so no compass_account
 // registration is performed here.

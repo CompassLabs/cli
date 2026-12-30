@@ -10,7 +10,7 @@ state for an end-user in one normalized payload.
 Each section is fetched in parallel from the Hyperliquid `info` API.
 If a single upstream call fails the corresponding section returns ``null``
 and an entry is added to ``partial_errors``; if every section fails the
-endpoint responds with 502.
+endpoint responds with 502, or with 503 when Hyperliquid is limiting requests.
 
 Pass ``builder`` to additionally include the user's current approved max
 fee rate for that builder (used by dashboards to decide whether to prompt

@@ -6,9 +6,10 @@ List perpetual trading markets
 
 List available perpetual trading markets with key metrics.
 
-Returns perp markets (stocks, commodities, forex) with open interest,
-24h volume, funding rate, and max leverage. Supports filtering by category,
-minimum OI/volume, and sorting.
+Returns perp markets (stocks, commodities, forex) with open interest and
+24h volume in USD, funding rate, and max leverage. Supports filtering by
+category, minimum OI/volume, and sorting. Markets that Hyperliquid has
+delisted are left out.
 
 Only perpetual trading assets are returned — crypto perps are excluded.
 

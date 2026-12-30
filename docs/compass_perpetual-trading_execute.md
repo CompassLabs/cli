@@ -19,6 +19,13 @@ cancels the response says how much was accepted: `outcome` is `ok` or
 `partial`, `order_statuses` has one entry per order, and `tpsl_attached`
 says whether the take-profit and stop-loss sent with an order are in place.
 
+When Hyperliquid gives no clear answer the response is a 502, and the action
+may or may not have gone through. Sending the same signed action again is
+safe, because each nonce is accepted once. A 400 with "duplicate nonce" then
+means that the first one arrived, not that it was accepted, so check the open
+orders and positions before you treat it as done. Signing a new action before
+that is not safe: a withdrawal could be paid out twice.
+
 The caller must have already hit a prepare endpoint, so no compass_account
 registration is performed here.
 

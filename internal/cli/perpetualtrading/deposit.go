@@ -16,7 +16,7 @@ import (
 
 var depositCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "owner", FieldPath: "Owner", Kind: flagutil.FlagKindString, Required: true, Description: "The user's EOA address on Arbitrum [required]"},
-	{FlagName: "amount", Shorthand: "a", FieldPath: "Amount", Kind: flagutil.FlagKindString, Required: true, Description: "USDC amount to deposit (human-readable, e.g. '1000.0') [required]"},
+	{FlagName: "amount", Shorthand: "a", FieldPath: "Amount", Kind: flagutil.FlagKindString, Required: true, Description: "USDC amount to deposit (human-readable, e.g. '1000.0'). At least 5: Hyperliquid does not credit a smaller deposit, and the USDC is lost [required]"},
 }
 
 // initDepositCmd initializes the deposit command.
@@ -24,7 +24,7 @@ func initDepositCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "deposit",
 		Short:   "Deposit USDC to perpetual trading account",
-		Long:    "Prepare a USDC deposit from Arbitrum via EIP-2612 Permit.\n\nReturns EIP-712 typed data for the user to sign off-chain (no gas needed).\nCompass does NOT broadcast the bridge tx — the integrator's own sponsor\nwallet calls batchedDepositWithPermit on the HL Bridge2 contract on\nArbitrum after the user signs. See api_docs/v2/Products/Perpetual-Trading.mdx\n\"Deposit USDC\" section for the bridge-broadcast code.",
+		Long:    "Prepare a USDC deposit from Arbitrum via EIP-2612 Permit.\n\nReturns EIP-712 typed data for the user to sign off-chain (no gas needed).\nThe minimum deposit is 5 USDC: Hyperliquid does not credit a smaller one and\nthe USDC is lost, so it is refused.\n\nCompass does NOT broadcast the bridge tx — the integrator's own sponsor\nwallet calls batchedDepositWithPermit on the HL Bridge2 contract on\nArbitrum after the user signs. See api_docs/v2/Products/Perpetual-Trading.mdx\n\"Deposit USDC\" section for the bridge-broadcast code.",
 		Example: "  compass perpetual-trading deposit --owner 0x06A9aF046187895AcFc7258450B15397CAc67400 --amount 100.0",
 		Args:    cobra.NoArgs,
 		RunE:    runDepositCmd,

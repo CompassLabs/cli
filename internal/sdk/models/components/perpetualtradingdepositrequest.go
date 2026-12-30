@@ -6,7 +6,7 @@ package components
 type PerpetualTradingDepositRequest struct {
 	// The user's EOA address on Arbitrum
 	Owner string `json:"owner"`
-	// USDC amount to deposit (human-readable, e.g. '1000.0')
+	// USDC amount to deposit (human-readable, e.g. '1000.0'). At least 5: Hyperliquid does not credit a smaller deposit, and the USDC is lost
 	Amount string `json:"amount"`
 }
 

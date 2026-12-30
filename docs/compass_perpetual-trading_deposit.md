@@ -7,6 +7,9 @@ Deposit USDC to perpetual trading account
 Prepare a USDC deposit from Arbitrum via EIP-2612 Permit.
 
 Returns EIP-712 typed data for the user to sign off-chain (no gas needed).
+The minimum deposit is 5 USDC: Hyperliquid does not credit a smaller one and
+the USDC is lost, so it is refused.
+
 Compass does NOT broadcast the bridge tx — the integrator's own sponsor
 wallet calls batchedDepositWithPermit on the HL Bridge2 contract on
 Arbitrum after the user signs. See api_docs/v2/Products/Perpetual-Trading.mdx
@@ -25,7 +28,7 @@ compass perpetual-trading deposit [flags]
 ### Options
 
 ```
-  -a, --amount string   USDC amount to deposit (human-readable, e.g. '1000.0') [required]
+  -a, --amount string   USDC amount to deposit (human-readable, e.g. '1000.0'). At least 5: Hyperliquid does not credit a smaller deposit, and the USDC is lost [required]
       --body string     Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF. Use --schema to print the exact JSON Schema.
   -h, --help            help for deposit
       --owner string    The user's EOA address on Arbitrum [required]

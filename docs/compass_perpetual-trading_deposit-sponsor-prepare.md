@@ -11,6 +11,11 @@ a fully-encoded `Bridge2.batchedDepositWithPermit` call. The integrator's
 sponsor wallet (`sender`) broadcasts the returned tx — Compass does not
 broadcast and does not hold gas keys.
 
+The bridge skips a deposit it cannot collect, and the transaction still
+succeeds. So a permit that has expired or is about to, was already used or
+was not signed by the owner is refused here with a 400, and so is a deposit
+of more USDC than the owner holds.
+
 ```
 compass perpetual-trading deposit-sponsor-prepare [flags]
 ```
@@ -24,7 +29,7 @@ compass perpetual-trading deposit-sponsor-prepare [flags]
 ### Options
 
 ```
-  -a, --amount-raw int     USDC amount in raw 6-decimal units, as returned by /deposit. [required]
+  -a, --amount-raw int     USDC amount in raw 6-decimal units, as returned by /deposit. At least 5000000 (5 USDC). [required]
       --body string        Request body as JSON (alternative to individual flags). Can also be provided via stdin; @path reads a file, @- reads stdin to EOF. Use --schema to print the exact JSON Schema.
       --deadline int       Permit deadline (unix seconds), as returned in the permit.message from /deposit. [required]
   -h, --help               help for deposit-sponsor-prepare

@@ -16,7 +16,7 @@ import (
 
 var depositSponsorPrepareCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "owner", FieldPath: "Owner", Kind: flagutil.FlagKindString, Required: true, Description: "The user's EOA address on Arbitrum (the permit signer). [required]"},
-	{FlagName: "amount-raw", Shorthand: "a", FieldPath: "AmountRaw", Kind: flagutil.FlagKindInt64, Required: true, Description: "USDC amount in raw 6-decimal units, as returned by /deposit. [required]"},
+	{FlagName: "amount-raw", Shorthand: "a", FieldPath: "AmountRaw", Kind: flagutil.FlagKindInt64, Required: true, Description: "USDC amount in raw 6-decimal units, as returned by /deposit. At least 5000000 (5 USDC). [required]"},
 	{FlagName: "deadline", FieldPath: "Deadline", Kind: flagutil.FlagKindInt64, Required: true, Description: "Permit deadline (unix seconds), as returned in the permit.message from /deposit. [required]"},
 	{FlagName: "signature", FieldPath: "Signature", Kind: flagutil.FlagKindString, Required: true, Description: "The user's EIP-2612 permit signature (65-byte hex, 0x-prefixed or raw). [required]"},
 	{FlagName: "sender", FieldPath: "Sender", Kind: flagutil.FlagKindString, Required: true, Description: "Sponsor wallet address that will broadcast the returned tx (used for `from` and nonce). [required]"},
@@ -27,7 +27,7 @@ func initDepositSponsorPrepareCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "deposit-sponsor-prepare",
 		Short:   "Build the Bridge2 deposit tx from a signed permit",
-		Long:    "Build the Arbitrum tx that completes a USDC deposit to HL.\n\nTakes the EIP-2612 permit signature returned by /deposit and returns\na fully-encoded `Bridge2.batchedDepositWithPermit` call. The integrator's\nsponsor wallet (`sender`) broadcasts the returned tx — Compass does not\nbroadcast and does not hold gas keys.",
+		Long:    "Build the Arbitrum tx that completes a USDC deposit to HL.\n\nTakes the EIP-2612 permit signature returned by /deposit and returns\na fully-encoded `Bridge2.batchedDepositWithPermit` call. The integrator's\nsponsor wallet (`sender`) broadcasts the returned tx — Compass does not\nbroadcast and does not hold gas keys.\n\nThe bridge skips a deposit it cannot collect, and the transaction still\nsucceeds. So a permit that has expired or is about to, was already used or\nwas not signed by the owner is refused here with a 400, and so is a deposit\nof more USDC than the owner holds.",
 		Example: "  compass perpetual-trading deposit-sponsor-prepare --owner 0x06A9aF046187895AcFc7258450B15397CAc67400 --amount-raw 100000000 --deadline 1747097383 --signature 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 --sender 0x4A83b4413CF41C3244027e1590E35a0F48403F0c",
 		Args:    cobra.NoArgs,
 		RunE:    runDepositSponsorPrepareCmd,

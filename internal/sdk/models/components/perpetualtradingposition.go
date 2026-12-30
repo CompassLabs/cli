@@ -75,7 +75,7 @@ type PerpetualTradingPosition struct {
 	MarginMode optionalnullable.OptionalNullable[MarginMode] `json:"margin_mode,omitzero"`
 	// Margin used for this position in USD
 	MarginUsed string `json:"margin_used"`
-	// Cumulative funding payments (negative = paid)
+	// Funding since the position was opened, in USD: positive when received, negative when paid
 	FundingAccrued string `json:"funding_accrued"`
 }
 

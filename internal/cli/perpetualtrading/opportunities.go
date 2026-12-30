@@ -26,7 +26,7 @@ func initOpportunitiesCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "opportunities",
 		Short:   "List perpetual trading markets",
-		Long:    "List available perpetual trading markets with key metrics.\n\nReturns perp markets (stocks, commodities, forex) with open interest,\n24h volume, funding rate, and max leverage. Supports filtering by category,\nminimum OI/volume, and sorting.\n\nOnly perpetual trading assets are returned — crypto perps are excluded.",
+		Long:    "List available perpetual trading markets with key metrics.\n\nReturns perp markets (stocks, commodities, forex) with open interest and\n24h volume in USD, funding rate, and max leverage. Supports filtering by\ncategory, minimum OI/volume, and sorting. Markets that Hyperliquid has\ndelisted are left out.\n\nOnly perpetual trading assets are returned — crypto perps are excluded.",
 		Example: "  compass perpetual-trading opportunities",
 		Args:    cobra.NoArgs,
 		RunE:    runOpportunitiesCmd,

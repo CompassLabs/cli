@@ -10,7 +10,7 @@ package components
 type PerpetualTradingDepositSponsorPrepareRequest struct {
 	// The user's EOA address on Arbitrum (the permit signer).
 	Owner string `json:"owner"`
-	// USDC amount in raw 6-decimal units, as returned by /deposit.
+	// USDC amount in raw 6-decimal units, as returned by /deposit. At least 5000000 (5 USDC).
 	AmountRaw int64 `json:"amount_raw"`
 	// Permit deadline (unix seconds), as returned in the permit.message from /deposit.
 	Deadline int64 `json:"deadline"`
